@@ -46,7 +46,7 @@ services:
       POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow}
       POSTGRES_DB: airflow
     volumes:
-      - postgres-airflow-data:/var/lib/postgresql/data
+      - ./postgres-data:/var/lib/postgresql/data
     expose:
       - 5432
     ports:
@@ -227,7 +227,7 @@ services:
     ports:
       - "127.0.0.1:3307:3306"
     volumes:
-      - mysql-openmetadata:/var/lib/mysql
+      - ./mysql-data:/var/lib/mysql
     healthcheck:
       test: mysql --user=root --password=$$MYSQL_ROOT_PASSWORD --silent --execute "use openmetadata_db"
       interval: 15s
@@ -257,7 +257,7 @@ services:
       - "127.0.0.1:9200:9200"
       - "127.0.0.1:9300:9300"
     volumes:
-      - es-data:/usr/share/elasticsearch/data
+      - ./es-data:/usr/share/elasticsearch/data
     deploy:
       resources:
         limits:
@@ -500,7 +500,7 @@ services:
 
 
  
-volumes:
+# volumes:
 #   es-data:
 #   mysql-openmetadata:
 #   postgres-airflow-data:
